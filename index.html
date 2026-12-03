@@ -120,6 +120,12 @@ body::after {
 .topnav a:hover { color: var(--ink); background: var(--paper-deep); }
 .topnav a.actief { background: var(--moss); color: #fff; }
 
+.muziek {
+  position: fixed; left: 18px; bottom: 18px; z-index: 10; padding: 10px 16px; cursor: pointer;
+  background: var(--paper); color: var(--ink); border: 1.5px solid var(--paper-edge); border-radius: 999px; box-shadow: var(--shadow);
+  font: 15px/1 var(--hand);
+}
+.muziek[aria-pressed="true"] { background: var(--moss); color: #fff; }
 .stepper {
   position: fixed; right: 18px; bottom: 18px; z-index: 10;
   display: flex; align-items: center; gap: 6px; padding: 6px;
@@ -452,7 +458,7 @@ footer .card { max-width: 760px; margin: 0 auto; font-size: 14px; color: var(--i
 }
 
 @media print {
-  .sky, .sun, .clouds, .hills, #weer, #wereld, .topnav, .stepper, .vlieger, .boom, .vijver, .libellen, .hint, .eiland, .trail svg, body::after { display: none !important; }
+  .sky, .sun, .clouds, .hills, #weer, #wereld, .topnav, .stepper, .muziek, .vlieger, .boom, .vijver, .libellen, .hint, .eiland, .trail svg, body::after { display: none !important; }
   body { background: #fff; }
   section, header.hero { padding: 24px 0; min-height: 0; }
   .card, .banner { box-shadow: none; }
@@ -486,6 +492,8 @@ footer .card { max-width: 760px; margin: 0 auto; font-size: 14px; color: var(--i
   <a href="#feedback" data-doel="feedback">Feedback</a>
   <a href="#vooruit" data-doel="vooruit">2027</a>
 </nav>
+
+<button class="muziek" id="muziek" type="button" aria-pressed="false" hidden>♪ Muziek</button>
 
 <div class="stepper" role="group" aria-label="Haltes van de reis">
   <button id="vorige" type="button" aria-label="Vorige halte">‹</button>
@@ -2001,6 +2009,24 @@ footer .card { max-width: 760px; margin: 0 auto; font-size: 14px; color: var(--i
   }
 
   drawTimeline();
+
+  /* Background music, only where muziek.mp3 sits next to the page; the published site has none */
+  const music = new Audio();
+  const musicButton = document.getElementById('muziek');
+  music.loop = true;
+  music.volume = 0.35;
+  music.preload = 'auto';
+  music.addEventListener('canplay', () => { musicButton.hidden = false; }, { once: true });
+  music.src = 'muziek.mp3';
+  musicButton.addEventListener('click', () => {
+    if (music.paused === true) {
+      musicButton.setAttribute('aria-pressed', 'true');
+      music.play().catch(() => musicButton.setAttribute('aria-pressed', 'false'));
+      return;
+    }
+    music.pause();
+    musicButton.setAttribute('aria-pressed', 'false');
+  });
   drawTrail();
 
   let scheduled = false;
