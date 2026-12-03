@@ -354,7 +354,7 @@ body.drie-d .boom, body.drie-d .vijver, body.drie-d .libellen, body.drie-d .vlie
 body.drie-d .trail svg, body.drie-d .stop .pin { visibility: hidden; }
 body.drie-d main { pointer-events: none; }
 body.drie-d main .card, body.drie-d main .banner, body.drie-d main .hero-inner, body.drie-d main .seizoen,
-body.drie-d main .todo, body.drie-d main .eiland-balk, body.drie-d footer { pointer-events: auto; }
+body.drie-d main .todo, body.drie-d main .eiland-balk { pointer-events: auto; }
 body.drie-d.sleept #wereld { cursor: grabbing; }
 
 .eiland { position: relative; height: 82vh; margin: -16px 0 36px; }
@@ -419,8 +419,7 @@ ul.lijst li::marker { color: var(--moss); }
 .horizon { display: block; width: min(420px, 80%); height: auto; margin: -10px auto 18px; }
 .straks .card { border-style: dashed; border-color: #d9c08c; }
 
-footer { position: relative; z-index: 4; padding: 0 20px 38vh; }
-footer .card { max-width: 760px; margin: 0 auto; font-size: 14px; color: var(--ink-soft); text-align: center; }
+.einde { height: calc(38vh + 130px); }
 
 /* ---------- Responsive ---------- */
 @media (max-width: 1180px) {
@@ -466,7 +465,7 @@ footer .card { max-width: 760px; margin: 0 auto; font-size: 14px; color: var(--i
   .stop .card { opacity: 1; transform: none; }
   .pin, .seizoen::after { display: none; }
   .seizoen { margin: 20px 0 12px; transform: none; }
-  footer { padding-bottom: 0; }
+  .einde { display: none; }
 }
 </style>
 </head>
@@ -1147,11 +1146,7 @@ footer .card { max-width: 760px; margin: 0 auto; font-size: 14px; color: var(--i
 
 </main>
 
-<footer>
-  <div class="card">
-    Stand: 3 december 2026 · Bronnen: mijn PR's en reviews op GitHub, mijn Jira-tickets en mijn doelstellingen van 20 februari 2026 · Opgesteld samen met mijn AI-assistent · 3D-modellen van eilanden en vijandige schepen: Kenney (CC0).
-  </div>
-</footer>
+<div class="einde" aria-hidden="true"></div>
 
 <script>
 (() => {
